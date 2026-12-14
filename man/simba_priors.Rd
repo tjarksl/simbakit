@@ -7,7 +7,7 @@
 simba_priors(model, data, family = stats::gaussian())
 }
 \arguments{
-\item{model}{Brms formula object printed by \code{\link[=simba_model]{simba_model()}}, e.g. \code{simba_fit_formula_2TC_BPp}.}
+\item{model}{Brms formula object, as printed by \code{\link[=simba_model]{simba_model()}}.}
 
 \item{data}{Data frame including TAC data with all covariates used in \code{model}. For the mixture approach:
 column \code{genotype} (with values \code{"HAB"}, \code{"MAB"} and/or \code{"LAB"}) is required.}
@@ -20,7 +20,7 @@ Copy the printed template into your script, adapt and run it.
 }
 \description{
 Function to generate a template for the priors of a SiMBA model formula created with \code{\link[=simba_model]{simba_model()}}.
-The priors are pre-filled with defaults: replace the placeholders (\verb{[ESTIMATE]} and \verb{[SD]})
+The priors are pre-filled with defaults: fill the placeholders (\verb{[ESTIMATE]} and \verb{[SD]})
 and adapt defaults using domain knowledge specific to your radiotracer.
 }
 \examples{

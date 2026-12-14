@@ -49,3 +49,10 @@ simba_model("2TC")
 simba_model("2TC", bp = "BPnd")
 simba_model("3TC5k", irr_origin = "ND", mixture = TRUE)
 }
+\seealso{
+\code{\link{simba_priors}}, \code{\link{simba_prep}},
+\code{\link{simba_predict}}
+}
+\author{
+Lisa M Tjarks, \email{lisamia.tjarks@gmail.com}
+}
