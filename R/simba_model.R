@@ -24,6 +24,11 @@
 #' Copy the printed template into your script, adapt and run it.
 #' @export
 #'
+#' @author Lisa M Tjarks, \email{lisamia.tjarks@@gmail.com}
+#'
+#' @seealso \code{\link{simba_priors}}, \code{\link{simba_prep}},
+#' \code{\link{simba_predict}}
+#'
 #' @examples
 #' simba_model("2TC")
 #' simba_model("2TC", bp = "BPnd")
@@ -69,7 +74,7 @@ simba_model <- function(TC,
   full_rhs <- paste(c("1", covariates, random), collapse = " + ")
 
   # write the whole function block
-  lines <- dplyr::tibble(lhs = c("TAC", "lf(sigma", model_params)) |>
+  lines <- dplyr::tibble(lhs = c("TAC", "brms::lf(sigma", model_params)) |>
     dplyr::mutate(
       rhs = dplyr::case_when(
         lhs == "TAC"                   ~ paste0("log_stan_", key, "(", paste(fun_args, collapse = ", "), ")"),
@@ -87,7 +92,7 @@ simba_model <- function(TC,
     "#       Do not change the object name, the left-hand sides (TAC, logK1, ...) and the first formula (TAC ~ log_stan_<key>(...)).\n\n"
   )
 
-  cat(note, "simba_fit_formula_", key, " <- bf(\n",
+  cat(note, "simba_fit_formula_", key, " <- brms::bf(\n",
       paste0("  ", lines, ",\n", collapse = ""),
       "  nl = TRUE, center = TRUE\n)\n", sep = "")
 

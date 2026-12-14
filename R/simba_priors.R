@@ -1,10 +1,10 @@
 #' Prior Template
 #'
 #' Function to generate a template for the priors of a SiMBA model formula created with [simba_model()].
-#' The priors are pre-filled with defaults: replace the placeholders (`[ESTIMATE]` and `[SD]`)
+#' The priors are pre-filled with defaults: fill the placeholders (`[ESTIMATE]` and `[SD]`)
 #' and adapt defaults using domain knowledge specific to your radiotracer.
 #'
-#' @param model Brms formula object printed by [simba_model()], e.g. `simba_fit_formula_2TC_BPp`.
+#' @param model Brms formula object, as printed by [simba_model()].
 #' @param data Data frame including TAC data with all covariates used in `model`. For the mixture approach:
 #' column `genotype` (with values `"HAB"`, `"MAB"` and/or `"LAB"`) is required.
 #' @param family Response distribution. Default is `gaussian()`.
