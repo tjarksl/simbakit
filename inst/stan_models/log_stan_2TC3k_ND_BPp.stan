@@ -1,6 +1,6 @@
 // Stan function 
 
-real log_stan_2TC3k_ND_fixed(real logK1, real logVnd,
+real log_stan_2TC3k_ND_BPp(real logK1, real logVnd,
                     real logkTRAP, real logvB, real time,
                     real t0, 
                     real A, real B, real C, 

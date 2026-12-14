@@ -1,6 +1,6 @@
 // Stan function 
 
-real log_stan_3TC5k_S_mixture(real logK1, real logVnd, real logBPp, real logk4,
+real log_stan_3TC5k_S_BPp_mixture(real logK1, real logVnd, real logBPp, real logk4,
                     real logkTRAP, real logvB,
                     real logBPpdiff, real logk4diff, real logkTRAPdiff, real logVnddiff,
                     real prophigh, real proplow,

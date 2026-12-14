@@ -1,7 +1,7 @@
 // Stan function 
 
-real log_stan_3TC5k_P_BPp_fixed(real logK1, real logVnd, real logBPp, 
-                    real logk4, real logkTRAP, real logvB, real time,
+real log_stan_2TC_BPnd(real logK1, real logVnd, real logBPnd, 
+                    real logk4, real logvB, real time,
                     real t0, 
                     real A, real B, real C, 
                     real alpha, real beta, real gamma,
@@ -11,39 +11,35 @@ real log_stan_3TC5k_P_BPp_fixed(real logK1, real logVnd, real logBPp,
     real k2;
     real k3;
     real k4;
-    real kTRAP;
-    real KI;
     real Vnd;
-    real BPp;
+    real BPnd;
     real vB;
     
     real Th1;
     real Th2;
     real Ph1;
     real Ph2;
-    real Ph3;
     
     real tcorr;
     
     real pred;
     
+
+    
     K1 = exp(logK1);
     Vnd = exp(logVnd);
-    BPp = exp(logBPp);
+    BPnd = exp(logBPnd);
     k4 = exp(logk4);
     vB = exp(logvB);
-    kTRAP = exp(logkTRAP);
     
     k2 = K1 / Vnd;
-    k3 = (k4 * BPp)/Vnd;
-    KI = kTRAP;
+    k3 = k4 * BPnd;
   
-    Th1 = 0.5 * (k2 + k3 + k4 - sqrt((k2 + k3 + k4)^2 - 4 * k2 * k4));
-    Th2 = 0.5 * (k2 + k3 + k4 + sqrt((k2 + k3 + k4)^2 - 4 * k2 * k4));
+    Th1 = 0.5 * (k2 + k3 + k4 + sqrt((k2 + k3 + k4)^2 - 4 * k2 * k4));
+    Th2 = 0.5 * (k2 + k3 + k4 - sqrt((k2 + k3 + k4)^2 - 4 * k2 * k4));
 
-    Ph1 = (K1 * (k3 + k4 - Th1))/(Th2 - Th1);
-    Ph2 = (K1 * (Th2 - k3 - k4))/(Th2 - Th1);
-    Ph3 = KI;
+    Ph1 = (K1 * (Th1 - k3 - k4))/(Th1 - Th2);
+    Ph2 = (K1 * (k3 + k4 - Th2))/(Th1 - Th2);
     
     tcorr = time - t0;
   
@@ -53,16 +49,13 @@ real log_stan_3TC5k_P_BPp_fixed(real logK1, real logVnd, real logBPp,
               
               // Before t0+ti
               (tcorr < ti)*(1/ti)*(     
-                conv_fengconv_3TC5k(tcorr       , A, B, C, alpha, beta, gamma, 
-                                 Th1, Th2, Ph1, Ph2, Ph3)
+                conv_fengconv_2TC(tcorr     , A, B, C, alpha, beta, gamma, Th1, Th2, Ph1, Ph2)
               ) +
                 
               // After t0+ti 
               (tcorr >= ti)*(1/ti)* (   
-                conv_fengconv_3TC5k(tcorr       , A, B, C, alpha, beta, gamma, 
-                                 Th1, Th2, Ph1, Ph2, Ph3) -
-                  conv_fengconv_3TC5k(tcorr - ti, A, B, C, alpha, beta, gamma, 
-                                 Th1, Th2, Ph1, Ph2, Ph3)
+                conv_fengconv_2TC(tcorr     , A, B, C, alpha, beta, gamma, Th1, Th2, Ph1, Ph2) -
+                conv_fengconv_2TC(tcorr - ti, A, B, C, alpha, beta, gamma, Th1, Th2, Ph1, Ph2)
               )
             )
           ) +

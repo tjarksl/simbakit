@@ -1,6 +1,6 @@
 // Stan function 
 
-real log_stan_1TC_fixed(real logK1, real logVt, 
+real log_stan_1TC(real logK1, real logVt, 
                     real logvB, real time,
                     real t0, 
                     real A, real B, real C, 
